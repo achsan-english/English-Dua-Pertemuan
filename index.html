@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sir. Achsan Sulfiat, S.Pd., Gr.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .timer-warning { animation: pulse 1s infinite; }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-lg border-b-4 border-blue-600">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-2xl font-bold text-gray-800">English Subject for grade XII</h1>
+                    <p class="text-gray-600">SMK Negeri 10 Jeneponto</p>
+                    <p class="text-gray-600">Achsan Sulfiat, S.Pd., Gr.</p>
+                </div>
+                <div class="text-right">
+                    <div id="timer" class="text-3xl font-bold text-blue-600 mb-1">75:00</div>
+                    <p class="text-sm text-gray-600">Time Left</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container mx-auto px-6 py-8">
+        <!-- Pilihan Role -->
+        <div id="roleSelection" class="max-w-4xl mx-auto">
+            <div class="bg-white rounded-xl shadow-lg p-8 mb-8">
+                <h2 class="text-2xl font-bold text-center text-gray-800 mb-6">Choose your role</h2>
+                <div class="grid md:grid-cols-2 gap-6 max-w-2xl mx-auto">
+                    <button onclick="selectRole('student')" class="role-btn bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white p-8 rounded-xl transition-all duration-300 transform hover:scale-105">
+                        <div class="text-3xl mb-4">👨‍🎓</div>
+                        <div class="text-xl font-semibold mb-2">Student</div>
+                        <p class="text-sm opacity-90">Access as student to study and Exercise</p>
+                    </button>
+                    <button onclick="selectRole('teacher')" class="role-btn bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white p-8 rounded-xl transition-all duration-300 transform hover:scale-105">
+                        <div class="text-3xl mb-4">👨‍🏫</div>
+                        <div class="text-xl font-semibold mb-2">Teacher</div>
+                        <p class="text-sm opacity-90">Access as teacher to see the content</p>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Login Guru -->
+        <div id="teacherLogin" class="max-w-md mx-auto hidden">
+            <div class="bg-white rounded-xl shadow-lg p-8">
+                <div class="flex items-center justify-between mb-6">
+                    <button onclick="backToRole()" class="flex items-center text-gray-600 hover:text-gray-800 transition-colors duration-300">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                        </svg>
+                        Back
+                    </button>
+                    <h2 class="text-2xl font-bold text-gray-800">Login Guru</h2>
+                    <div class="w-20"></div>
+                </div>
+                <form id="teacherLoginForm" onsubmit="submitTeacherLogin(event)">
+                    <div class="mb-6">
+                        <label for="teacherName" class="block text-sm font-medium text-gray-700 mb-2">Nama Guru</label>
+                        <input type="text" id="teacherName" required 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                               placeholder="Masukkan nama lengkap">
+                    </div>
+                    <div class="mb-6">
+                        <label for="teacherPassword" class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                        <input type="password" id="teacherPassword" required 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                               placeholder="Masukkan password">
+                        
+                    </div>
+                    <button type="submit" 
+                            class="w-full bg-green-600 hover:bg-green-700 text-white py-3 px-6 rounded-lg font-semibold transition-colors duration-300">
+                        Login sebagai Guru
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Pilihan Jurusan -->
+        <div id="majorSelection" class="max-w-4xl mx-auto hidden">
+            <div class="bg-white rounded-xl shadow-lg p-8 mb-8">
+                <div class="flex items-center justify-between mb-6">
+                    <button onclick="backToRole()" class="flex items-center text-gray-600 hover:text-gray-800 transition-colors duration-300">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                        </svg>
+                        Back
+                    </button>
+                    <h2 class="text-2xl font-bold text-gray-800">Choose your Major</h2>
+                    <div class="w-20"></div>
+                </div>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <button onclick="selectMajor('Pemasaran')" class="major-btn bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white p-6 rounded-xl transition-all duration-300 transform hover:scale-105">
+                        <div class="text-xl font-semibold mb-2">📈 Pemasaran</div>
+                        <p class="text-sm opacity-90">Marketing</p>
+                    </button>
+                    <button onclick="selectMajor('TJKT')" class="major-btn bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white p-6 rounded-xl transition-all duration-300 transform hover:scale-105">
+                        <div class="text-xl font-semibold mb-2">💻 TJKT</div>
+                        <p class="text-sm opacity-90">Computer Network and Telecommunication Engineering</p>
+                    </button>
+                    <button onclick="selectMajor('MPLB')" class="major-btn bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700 text-white p-6 rounded-xl transition-all duration-300 transform hover:scale-105">
+                        <div class="text-xl font-semibold mb-2">🏢 MPLB</div>
+                        <p class="text-sm opacity-90">Office Management and Business Services</p>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pilihan Pertemuan -->
+        <div id="sessionSelection" class="max-w-4xl mx-auto hidden">
+            <div class="bg-white rounded-xl shadow-lg p-8 mb-8">
+                <div class="flex items-center justify-between mb-6">
+                    <button onclick="backToMajor()" class="flex items-center text-gray-600 hover:text-gray-800 transition-colors duration-300">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                        </svg>
+                        Back
+                    </button>
+                    <h2 class="text-2xl font-bold text-gray-800">Choose the Meetings</h2>
+                    <div class="w-20"></div>
+                </div>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <button onclick="selectSession(1)" class="session-btn bg-gradient-to-r from-indigo-500 to-indigo-600 hover:from-indigo-600 hover:to-indigo-700 text-white p-6 rounded-xl transition-all duration-300 transform hover:scale-105">
+                        <div class="text-xl font-semibold mb-2">📚 Meeting 1</div>
+                        <p class="text-sm opacity-90">Reading Comprehension + 20 Essay Questions</p>
+                        <p class="text-xs opacity-75 mt-2">Time: 75 minutes</p>
+                    </button>
+                    <button onclick="selectSession(2)" class="session-btn bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white p-6 rounded-xl transition-all duration-300 transform hover:scale-105">
+                        <div class="text-xl font-semibold mb-2">📖 Meeting 2</div>
+                        <p class="text-sm opacity-90">Reading Practice</p>
+                        <p class="text-xs opacity-75 mt-2">Time: 75 minutes</p>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Login Siswa -->
+        <div id="studentLogin" class="max-w-md mx-auto hidden">
+            <div class="bg-white rounded-xl shadow-lg p-8">
+                <div class="flex items-center justify-between mb-6">
+                    <button onclick="backToSession()" class="flex items-center text-gray-600 hover:text-gray-800 transition-colors duration-300">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                        </svg>
+                        Back
+                    </button>
+                    <h2 class="text-2xl font-bold text-gray-800">Login</h2>
+                    <div class="w-20"></div>
+                </div>
+                <form id="loginForm" onsubmit="submitLogin(event)">
+                    <div class="mb-6">
+                        <label for="studentName" class="block text-sm font-medium text-gray-700 mb-2">Name</label>
+                        <input type="text" id="studentName" required 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                               placeholder="Your full name">
+                    </div>
+                    <div class="mb-6">
+                        <label for="studentClass" class="block text-sm font-medium text-gray-700 mb-2">Class</label>
+                        <select id="studentClass" required 
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            <option value="">Choose Class</option>
+                            <option value="XII Pemasaran">XII Pemasaran</option>
+                            <option value="XII TJKT">XII TJKT</option>
+                            <option value="XII MPLB">XII MPLB</option>
+                        </select>
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Gender</label>
+                        <div class="flex gap-4">
+                            <label class="flex items-center">
+                                <input type="radio" name="gender" value="Laki-laki" required 
+                                       class="w-4 h-4 text-blue-600 focus:ring-blue-500 border-gray-300">
+                                <span class="ml-2 text-gray-700">Male</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="gender" value="Perempuan" required 
+                                       class="w-4 h-4 text-blue-600 focus:ring-blue-500 border-gray-300">
+                                <span class="ml-2 text-gray-700">Female</span>
+                            </label>
+                        </div>
+                    </div>
+                    <button type="submit" 
+                            class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 px-6 rounded-lg font-semibold transition-colors duration-300">
+                        Start Study
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Konten Pembelajaran -->
+        <div id="learningContent" class="max-w-6xl mx-auto hidden">
+            <!-- Reading Section -->
+            <div id="readingSection" class="bg-white rounded-xl shadow-lg p-8 mb-8">
+                <div class="flex items-center justify-between mb-6">
+                    <button onclick="backToLogin()" class="flex items-center text-gray-600 hover:text-gray-800 transition-colors duration-300">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                        </svg>
+                        Back
+                    </button>
+                    <h3 class="text-2xl font-bold text-gray-800">📖 Reading Comprehension</h3>
+                    <div class="w-20"></div>
+                </div>
+                <div id="readingText" class="prose max-w-none text-gray-700 leading-relaxed text-justify"></div>
+                <button id="startQuestions" onclick="startQuestions()" class="mt-6 bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition-colors duration-300 hidden">
+                    Start Exercise
+                </button>
+                <button id="viewStudentResults" onclick="viewStudentResults()" class="mt-6 ml-4 bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded-lg font-semibold transition-colors duration-300 hidden">
+                    View Student Result
+                </button>
+            </div>
+
+            <!-- Questions Section -->
+            <div id="questionsSection" class="bg-white rounded-xl shadow-lg p-8 hidden">
+                <div class="flex items-center justify-between mb-6">
+                    <button onclick="backToReading()" class="flex items-center text-gray-600 hover:text-gray-800 transition-colors duration-300">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                        </svg>
+                        Back to Reading
+                    </button>
+                    <h3 class="text-2xl font-bold text-gray-800">✍️ Essay Questions</h3>
+                    <div class="w-20"></div>
+                </div>
+                <div id="questionsContainer"></div>
+                <button id="submitAnswers" onclick="submitAnswers()" class="mt-8 bg-green-600 hover:bg-green-700 text-white px-8 py-4 rounded-lg font-semibold transition-colors duration-300 w-full">
+                    Submit Answers
+                </button>
+            </div>
+        </div>
+
+        <!-- Student Results Dashboard -->
+        <div id="studentResultsSection" class="max-w-7xl mx-auto hidden">
+            <div class="bg-white rounded-xl shadow-lg p-8">
+                <div class="flex items-center justify-between mb-6">
+                    <button onclick="backToLearning()" class="flex items-center text-gray-600 hover:text-gray-800 transition-colors duration-300">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                        </svg>
+                        Back to Material
+                    </button>
+                    <h3 class="text-2xl font-bold text-gray-800">📊 Dashboard Hasil Kerja Siswa</h3>
+                    <div class="w-20"></div>
+                </div>
+                
+                <!-- Filter Controls -->
+                <div class="mb-6 p-4 bg-gray-50 rounded-lg">
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Filter Class</label>
+                            <select id="classFilter" onchange="filterResults()" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                                <option value="">All Classes</option>
+                                <option value="XII Pemasaran">XII Pemasaran</option>
+                                <option value="XII TJKT">XII TJKT</option>
+                                <option value="XII MPLB">XII MPLB</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Filter Meeting</label>
+                            <select id="sessionFilter" onchange="filterResults()" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                                <option value="">All Meetings</option>
+                                <option value="1">Meeting 1</option>
+                                <option value="2">Meeting 2</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Filter Major</label>
+                            <select id="majorFilter" onchange="filterResults()" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                                <option value="">All Majors</option>
+                                <option value="Pemasaran">Pemasaran</option>
+                                <option value="TJKT">TJKT</option>
+                                <option value="MPLB">MPLB</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex gap-4">
+                        <button onclick="exportResults()" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg font-semibold transition-colors duration-300">
+                            📥 Export Data
+                        </button>
+                        <button onclick="clearAllData()" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg font-semibold transition-colors duration-300">
+                            🗑️ Delete All Data
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Statistics Summary -->
+                <div id="statisticsSummary" class="mb-6 grid md:grid-cols-4 gap-4">
+                    <div class="bg-blue-50 p-4 rounded-lg">
+                        <h4 class="font-semibold text-blue-800">Total Student</h4>
+                        <p id="totalStudents" class="text-2xl font-bold text-blue-600">0</p>
+                    </div>
+                    <div class="bg-green-50 p-4 rounded-lg">
+                        <h4 class="font-semibold text-green-800">Average Answer</h4>
+                        <p id="averageAnswers" class="text-2xl font-bold text-green-600">0</p>
+                    </div>
+                    <div class="bg-yellow-50 p-4 rounded-lg">
+                        <h4 class="font-semibold text-yellow-800">Completion Rate</h4>
+                        <p id="completionRate" class="text-2xl font-bold text-yellow-600">0%</p>
+                    </div>
+                    <div class="bg-purple-50 p-4 rounded-lg">
+                        <h4 class="font-semibold text-purple-800">Average Word</h4>
+                        <p id="averageWords" class="text-2xl font-bold text-purple-600">0</p>
+                    </div>
+                </div>
+
+                <!-- Student Results Table -->
+                <div class="overflow-x-auto">
+                    <table class="w-full border-collapse border border-gray-300">
+                        <thead>
+                            <tr class="bg-gray-100">
+                                <th class="border border-gray-300 px-4 py-2 text-left">No</th>
+                                <th class="border border-gray-300 px-4 py-2 text-left">Nama Siswa</th>
+                                <th class="border border-gray-300 px-4 py-2 text-left">Kelas</th>
+                                <th class="border border-gray-300 px-4 py-2 text-left">Jenis Kelamin</th>
+                                <th class="border border-gray-300 px-4 py-2 text-left">Jurusan</th>
+                                <th class="border border-gray-300 px-4 py-2 text-left">Pertemuan</th>
+                                <th class="border border-gray-300 px-4 py-2 text-left">Soal Dijawab</th>
+                                <th class="border border-gray-300 px-4 py-2 text-left">Waktu Selesai</th>
+                                <th class="border border-gray-300 px-4 py-2 text-left">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentResultsTable">
+                            <!-- Data will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Individual Student Detail -->
+        <div id="studentDetailSection" class="max-w-6xl mx-auto hidden">
+            <div class="bg-white rounded-xl shadow-lg p-8">
+                <div class="flex items-center justify-between mb-6">
+                    <button onclick="backToStudentResults()" class="flex items-center text-gray-600 hover:text-gray-800 transition-colors duration-300">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                        </svg>
+                        Back to Dashboard
+                    </button>
+                    <h3 class="text-2xl font-bold text-gray-800">📝 Student Answer Detail</h3>
+                    <div class="w-20"></div>
+                </div>
+                <div id="studentDetailContent"></div>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div id="resultsSection" class="max-w-4xl mx-auto hidden">
+            <div class="bg-white rounded-xl shadow-lg p-8">
+                <h3 class="text-2xl font-bold text-center text-gray-800 mb-6">📋 Answer Result</h3>
+                <div id="resultsContent"></div>
+                <button onclick="restartApp()" class="mt-6 bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition-colors duration-300 w-full">
+                    Start Over
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Time's Up Modal -->
+    <div id="timeUpModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-xl p-8 max-w-md mx-4">
+            <div class="text-center">
+                <div class="text-6xl mb-4">⏰</div>
+                <h3 class="text-2xl font-bold text-red-600 mb-4">Time's Up!</h3>
+                <p class="text-gray-600 mb-6">Assignment time is over. Your Answers automatically saved.</p>
+                <button onclick="forceSubmit()" class="bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-lg font-semibold">
+                    View Result
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedRole = '';
+        let selectedMajor = '';
+        let selectedSession = 0;
+        let timeLeft = 4500; // 75 minutes in seconds
+        let timerInterval;
+        let answers = {};
+        let studentData = {};
+        let teacherData = {};
+        let timerStarted = false;
+        let allStudentResults = JSON.parse(localStorage.getItem('studentResults')) || [];
+
+        const readingTexts = {
+            'Pemasaran': {
+                1: `<h4 class="text-xl font-semibold mb-4">Digital Marketing in the Modern Era</h4>
+                <p class="mb-4">Digital marketing has revolutionized the way businesses connect with their customers. In today's interconnected world, companies must adapt to new technologies and platforms to remain competitive. Social media platforms like Instagram, Facebook, and TikTok have become essential tools for reaching target audiences.</p>
+                <p class="mb-4">The rise of e-commerce has also transformed traditional marketing strategies. Online shopping has grown exponentially, especially after the COVID-19 pandemic. Businesses now invest heavily in search engine optimization (SEO), pay-per-click advertising, and influencer partnerships to drive sales.</p>
+                <p class="mb-4">Data analytics plays a crucial role in modern marketing. Companies can track customer behavior, preferences, and purchasing patterns to create personalized marketing campaigns. This data-driven approach allows businesses to maximize their return on investment and build stronger customer relationships.</p>
+                <p class="mb-4">However, digital marketing also presents challenges. Privacy concerns, ad fatigue, and increasing competition require marketers to be more creative and ethical in their approaches. The future of marketing lies in finding the right balance between technology and human connection.</p>
+                <p class="mb-4">Marketing automation has become increasingly sophisticated, allowing businesses to nurture leads through personalized email sequences, targeted content delivery, and behavioral triggers. These automated systems can respond to customer actions in real-time, providing relevant information at crucial decision-making moments. However, successful automation requires careful planning and continuous optimization to avoid appearing impersonal or intrusive.</p>
+                <p>The integration of artificial intelligence in marketing has opened new possibilities for predictive analytics and customer segmentation. AI algorithms can analyze vast amounts of data to identify patterns, predict customer lifetime value, and recommend optimal marketing strategies. As technology continues to evolve, marketers must stay informed about emerging trends while maintaining focus on delivering genuine value to their customers.</p>`,
+                2: `<h4 class="text-xl font-semibold mb-4">Consumer Behavior and Market Trends</h4>
+                <p class="mb-4">Understanding consumer behavior is fundamental to successful marketing strategies. Today's consumers are more informed and demanding than ever before. They research products extensively before making purchases and rely heavily on online reviews and recommendations.</p>
+                <p class="mb-4">Sustainability has become a major factor in consumer decision-making. Many customers now prefer brands that demonstrate environmental responsibility and social consciousness. This shift has led to the rise of green marketing and corporate social responsibility initiatives.</p>
+                <p class="mb-4">The concept of brand loyalty has evolved significantly. While traditional loyalty programs still exist, consumers are more likely to switch brands if they find better value or align with companies that share their values. This has made customer retention more challenging but also more rewarding for businesses that succeed.</p>
+                <p class="mb-4">Mobile commerce continues to grow rapidly, with smartphones becoming the primary shopping device for many consumers. Businesses must optimize their mobile presence and create seamless user experiences across all digital touchpoints.</p>
+                <p class="mb-4">Social proof has become a powerful influence on consumer behavior. User-generated content, testimonials, and peer recommendations carry significant weight in purchasing decisions. Brands that successfully leverage social proof through customer reviews, social media mentions, and influencer endorsements often see higher conversion rates and stronger brand trust.</p>
+                <p>The rise of subscription-based business models reflects changing consumer preferences for convenience and personalized experiences. From streaming services to meal kits, consumers increasingly value access over ownership. This shift requires businesses to focus on customer lifetime value rather than single transactions, emphasizing retention strategies and continuous value delivery.</p>`
+            },
+            'TJKT': {
+                1: `<h4 class="text-xl font-semibold mb-4">Network Security in the Digital Age</h4>
+                <p class="mb-4">Network security has become one of the most critical aspects of information technology infrastructure. As businesses increasingly rely on digital systems, protecting sensitive data from cyber threats is paramount. Firewalls, intrusion detection systems, and encryption protocols form the foundation of modern network security.</p>
+                <p class="mb-4">Cloud computing has introduced new security challenges and opportunities. While cloud services offer scalability and cost-effectiveness, they also require careful consideration of data privacy and access controls. Organizations must implement robust identity and access management systems to ensure only authorized users can access sensitive information.</p>
+                <p class="mb-4">The Internet of Things (IoT) has expanded the attack surface for cybercriminals. Smart devices, sensors, and connected systems create multiple entry points that must be secured. Network administrators must stay updated with the latest security patches and monitoring tools to protect against emerging threats.</p>
+                <p class="mb-4">Artificial intelligence and machine learning are increasingly being used both by security professionals and cybercriminals. AI-powered security systems can detect anomalies and respond to threats in real-time, while malicious actors use similar technologies to create more sophisticated attacks.</p>
+                <p class="mb-4">Zero-trust security architecture has emerged as a fundamental approach to modern network protection. This model assumes that no user or device should be trusted by default, regardless of their location within the network perimeter. Every access request must be verified and authenticated, creating multiple layers of security that significantly reduce the risk of data breaches and unauthorized access.</p>
+                <p>Cybersecurity awareness training has become essential for organizations of all sizes. Human error remains one of the leading causes of security incidents, making employee education crucial for maintaining robust defenses. Regular training programs help staff recognize phishing attempts, understand social engineering tactics, and follow proper security protocols in their daily work activities.</p>`,
+                2: `<h4 class="text-xl font-semibold mb-4">The Evolution of Computer Networks</h4>
+                <p class="mb-4">Computer networks have evolved dramatically since the early days of computing. From simple point-to-point connections to complex global networks, the infrastructure that connects our digital world continues to advance rapidly. The transition from IPv4 to IPv6 addresses the growing need for more IP addresses as billions of devices come online.</p>
+                <p class="mb-4">Wireless technology has transformed how we access networks. Wi-Fi 6 and 5G networks offer unprecedented speed and reliability, enabling new applications like augmented reality, virtual reality, and real-time collaboration tools. These technologies require network professionals to understand both wired and wireless infrastructure.</p>
+                <p class="mb-4">Software-defined networking (SDN) represents a paradigm shift in network management. By separating the control plane from the data plane, SDN allows for more flexible and programmable networks. This approach enables rapid deployment of new services and more efficient resource utilization.</p>
+                <p class="mb-4">Network virtualization and containerization technologies are reshaping data center architectures. These technologies allow multiple virtual networks to run on the same physical infrastructure, improving efficiency and reducing costs while maintaining security and performance.</p>
+                <p class="mb-4">Edge computing has become increasingly important as organizations seek to reduce latency and improve performance for distributed applications. By processing data closer to where it is generated, edge computing reduces the burden on central data centers and provides faster response times for critical applications. This distributed approach requires new networking strategies and infrastructure considerations.</p>
+                <p>The future of networking lies in intelligent, self-healing systems that can automatically adapt to changing conditions and optimize performance. Machine learning algorithms are being integrated into network management tools to predict failures, optimize traffic routing, and automatically configure network resources. These advances promise to make networks more reliable, efficient, and easier to manage.</p>`
+            },
+            'MPLB': {
+                1: `<h4 class="text-xl font-semibold mb-4">Modern Office Management and Digital Transformation</h4>
+                <p class="mb-4">The modern office environment has undergone significant transformation in recent years. Digital technologies have revolutionized traditional administrative processes, making them more efficient and accessible. Cloud-based document management systems, video conferencing tools, and collaborative platforms have become essential components of contemporary office operations.</p>
+                <p class="mb-4">Remote work and hybrid work models have changed the landscape of office management. Administrators must now coordinate teams across different locations and time zones, requiring new skills in digital communication and project management. This shift has highlighted the importance of strong organizational and technological competencies.</p>
+                <p class="mb-4">Data management and analysis have become crucial aspects of office administration. Modern office managers are expected to work with various software applications, generate reports, and analyze business metrics. Understanding spreadsheet applications, database systems, and business intelligence tools is now essential for career advancement.</p>
+                <p class="mb-4">Customer relationship management (CRM) systems and enterprise resource planning (ERP) software have streamlined many administrative tasks. These integrated systems help organizations maintain better records, improve communication, and enhance overall operational efficiency. Office professionals must adapt to these technological changes to remain relevant in the evolving workplace.</p>
+                <p class="mb-4">Artificial intelligence and automation are increasingly being integrated into office management systems. AI-powered tools can handle routine tasks such as scheduling, data entry, and document processing, allowing office managers to focus on more strategic activities. However, this technological advancement requires continuous learning and adaptation to new tools and processes.</p>
+                <p>Cybersecurity has become a critical concern for office management. With the increase in digital document storage and online collaboration, office managers must understand basic security principles to protect sensitive information. This includes implementing proper access controls, regular data backups, and employee training on security best practices.</p>`,
+                2: `<h4 class="text-xl font-semibold mb-4">Professional Communication in the Digital Era</h4>
+                <p class="mb-4">Effective communication remains the cornerstone of successful office management. In today's digital workplace, professionals must master various communication channels including email, instant messaging, video calls, and social media platforms. Each medium requires different etiquette and approaches to maintain professionalism.</p>
+                <p class="mb-4">Cross-cultural communication has become increasingly important as businesses operate globally. Office managers often interact with colleagues, clients, and partners from different cultural backgrounds. Understanding cultural nuances, time zone differences, and communication preferences is essential for building strong professional relationships.</p>
+                <p class="mb-4">Document preparation and presentation skills have evolved with new technologies. Modern office professionals must be proficient in creating multimedia presentations, interactive documents, and digital reports. Visual communication through infographics, charts, and multimedia content has become as important as traditional written communication.</p>
+                <p class="mb-4">Crisis communication and change management are critical skills in today's volatile business environment. Office managers must be prepared to communicate effectively during emergencies, organizational changes, and challenging situations while maintaining team morale and productivity.</p>
+                <p class="mb-4">Digital etiquette and professional online presence have become increasingly important as remote work becomes more common. Office managers must understand the nuances of virtual communication, including appropriate video call behavior, email tone, and social media professionalism. These skills are essential for maintaining professional relationships in a digital-first workplace.</p>
+                <p>Data privacy and confidentiality in communication have gained heightened importance with stricter regulations and increased awareness of information security. Office managers must ensure that sensitive information is properly handled in all forms of communication, from email encryption to secure file sharing platforms. Understanding compliance requirements and implementing appropriate safeguards is now a fundamental responsibility.</p>`
+            }
+        };
+
+        const questions = {
+            'Pemasaran': {
+                1: [
+                    "How has digital marketing changed the way businesses connect with customers?",
+                    "What role do social media platforms play in modern marketing strategies?",
+                    "Explain the impact of e-commerce growth on traditional marketing approaches.",
+                    "Why is data analytics important in modern marketing?",
+                    "What are the main challenges faced by digital marketers today?",
+                    "How do companies use customer behavior data to improve their marketing?",
+                    "What is the significance of SEO in digital marketing?",
+                    "Describe the role of influencer partnerships in modern marketing.",
+                    "How has the COVID-19 pandemic affected online shopping trends?",
+                    "What ethical considerations should marketers keep in mind?",
+                    "Explain the concept of return on investment (ROI) in marketing.",
+                    "How do privacy concerns affect digital marketing strategies?",
+                    "What is ad fatigue and how can marketers address it?",
+                    "Describe the importance of personalized marketing campaigns.",
+                    "How do businesses track customer preferences?",
+                    "What is the future of digital marketing according to the text?",
+                    "Why is creativity important in digital marketing?",
+                    "How do pay-per-click advertisements work?",
+                    "What balance must marketers find between technology and human connection?",
+                    "Explain how competition affects digital marketing strategies."
+                ],
+                2: [
+                    "What factors make today's consumers more demanding than before?",
+                    "How do online reviews influence consumer purchasing decisions?",
+                    "Explain the role of sustainability in modern consumer behavior.",
+                    "What is green marketing and why has it become important?",
+                    "How has the concept of brand loyalty evolved?",
+                    "What challenges do businesses face in customer retention?",
+                    "Why do consumers switch brands more frequently now?",
+                    "How do corporate social responsibility initiatives affect consumer choices?",
+                    "What role do smartphones play in modern commerce?",
+                    "Explain the importance of mobile optimization for businesses.",
+                    "How do consumers research products before purchasing?",
+                    "What makes customer retention both challenging and rewarding?",
+                    "Describe the shift in consumer values mentioned in the text.",
+                    "How do traditional loyalty programs compare to modern approaches?",
+                    "What is mobile commerce and why is it growing?",
+                    "How must businesses adapt their digital presence for mobile users?",
+                    "What does 'seamless user experience' mean in digital commerce?",
+                    "How do environmental concerns influence purchasing decisions?",
+                    "What role do shared values play in brand-consumer relationships?",
+                    "Explain how information access has changed consumer behavior."
+                ]
+            },
+            'TJKT': {
+                1: [
+                    "Why has network security become critical in modern IT infrastructure?",
+                    "What are the main components of network security mentioned in the text?",
+                    "How has cloud computing changed security challenges?",
+                    "What benefits does cloud computing offer to organizations?",
+                    "Explain the importance of identity and access management systems.",
+                    "How has the Internet of Things (IoT) affected network security?",
+                    "What challenges do smart devices create for network security?",
+                    "Why must network administrators stay updated with security patches?",
+                    "How is artificial intelligence used in network security?",
+                    "What role does machine learning play in threat detection?",
+                    "How do cybercriminals use AI technologies?",
+                    "What is meant by 'attack surface' in cybersecurity?",
+                    "Explain the importance of encryption protocols.",
+                    "How do intrusion detection systems work?",
+                    "What are the key considerations for data privacy in cloud services?",
+                    "Why is real-time threat response important?",
+                    "How do AI-powered security systems detect anomalies?",
+                    "What makes modern cyber attacks more sophisticated?",
+                    "Explain the role of firewalls in network protection.",
+                    "How do monitoring tools help protect against emerging threats?"
+                ],
+                2: [
+                    "How have computer networks evolved since early computing days?",
+                    "Why is the transition from IPv4 to IPv6 necessary?",
+                    "What advantages do Wi-Fi 6 and 5G networks offer?",
+                    "How has wireless technology transformed network access?",
+                    "What new applications are enabled by advanced wireless networks?",
+                    "Explain what software-defined networking (SDN) means.",
+                    "How does SDN separate the control plane from the data plane?",
+                    "What benefits does SDN provide for network management?",
+                    "How does network virtualization work?",
+                    "What role do containerization technologies play in data centers?",
+                    "How do virtual networks improve efficiency?",
+                    "What is the significance of programmable networks?",
+                    "How do augmented and virtual reality applications benefit from advanced networks?",
+                    "What challenges do network professionals face with new technologies?",
+                    "Explain the concept of rapid service deployment in SDN.",
+                    "How does network virtualization reduce costs?",
+                    "What is meant by 'same physical infrastructure' in virtualization?",
+                    "How do modern networks maintain security while improving performance?",
+                    "What skills must network professionals develop for wireless infrastructure?",
+                    "How do real-time collaboration tools depend on network advancement?"
+                ]
+            },
+            'MPLB': {
+                1: [
+                    "How have digital technologies transformed traditional office processes?",
+                    "What are the essential components of contemporary office operations?",
+                    "How have remote and hybrid work models changed office management?",
+                    "What new skills do administrators need for managing distributed teams?",
+                    "Why has data management become crucial in office administration?",
+                    "What software applications should modern office managers understand?",
+                    "How do CRM systems benefit office operations?",
+                    "What role does ERP software play in administrative tasks?",
+                    "How do integrated systems improve organizational communication?",
+                    "Why must office professionals adapt to technological changes?",
+                    "What challenges do administrators face with different time zones?",
+                    "How do cloud-based document management systems work?",
+                    "What is the importance of business intelligence tools?",
+                    "How do video conferencing tools support modern offices?",
+                    "What collaborative platforms are mentioned as essential?",
+                    "How do modern systems help maintain better records?",
+                    "What does 'operational efficiency' mean in office management?",
+                    "How do spreadsheet applications support administrative work?",
+                    "What competencies are highlighted as important for career advancement?",
+                    "How do database systems contribute to office management?"
+                ],
+                2: [
+                    "Why is effective communication considered the cornerstone of office management?",
+                    "What communication channels must modern professionals master?",
+                    "How does etiquette differ across various communication mediums?",
+                    "Why has cross-cultural communication become increasingly important?",
+                    "What factors must be considered when communicating globally?",
+                    "How have document preparation skills evolved with technology?",
+                    "What types of multimedia content are important in modern communication?",
+                    "Why are visual communication skills as important as written skills?",
+                    "What is crisis communication and why is it critical?",
+                    "How do office managers maintain team morale during challenges?",
+                    "What role does change management play in office operations?",
+                    "How do cultural nuances affect professional relationships?",
+                    "What are interactive documents and how are they used?",
+                    "How do infographics enhance business communication?",
+                    "What makes multimedia presentations effective?",
+                    "How do time zone differences affect global business operations?",
+                    "What communication preferences should be understood?",
+                    "How do office managers handle organizational changes?",
+                    "What skills are needed for emergency communication?",
+                    "How does the volatile business environment affect communication strategies?"
+                ]
+            }
+        };
+
+        function selectRole(role) {
+            selectedRole = role;
+            document.getElementById('roleSelection').classList.add('hidden');
+            
+            if (role === 'teacher') {
+                document.getElementById('teacherLogin').classList.remove('hidden');
+            } else {
+                document.getElementById('majorSelection').classList.remove('hidden');
+            }
+        }
+
+        function submitTeacherLogin(event) {
+            event.preventDefault();
+            
+            const password = document.getElementById('teacherPassword').value;
+            if (password !== 'guru123') {
+                alert('Password salah! Silakan coba lagi.');
+                return;
+            }
+            
+            teacherData = {
+                name: document.getElementById('teacherName').value,
+                role: 'teacher'
+            };
+            
+            document.getElementById('teacherLogin').classList.add('hidden');
+            document.getElementById('majorSelection').classList.remove('hidden');
+        }
+
+        function backToRole() {
+            document.getElementById('teacherLogin').classList.add('hidden');
+            document.getElementById('majorSelection').classList.add('hidden');
+            document.getElementById('sessionSelection').classList.add('hidden');
+            document.getElementById('roleSelection').classList.remove('hidden');
+            
+            // Reset forms
+            document.getElementById('teacherLoginForm').reset();
+        }
+
+        function selectMajor(major) {
+            selectedMajor = major;
+            document.getElementById('majorSelection').classList.add('hidden');
+            document.getElementById('sessionSelection').classList.remove('hidden');
+        }
+
+        function selectSession(session) {
+            selectedSession = session;
+            document.getElementById('sessionSelection').classList.add('hidden');
+            
+            if (selectedRole === 'teacher') {
+                // Guru langsung ke konten pembelajaran
+                document.getElementById('learningContent').classList.remove('hidden');
+                document.getElementById('timer').style.display = 'none';
+                loadContent();
+            } else {
+                // Siswa ke halaman login
+                document.getElementById('studentLogin').classList.remove('hidden');
+            }
+        }
+
+        function submitLogin(event) {
+            event.preventDefault();
+            
+            studentData = {
+                name: document.getElementById('studentName').value,
+                class: document.getElementById('studentClass').value,
+                gender: document.querySelector('input[name="gender"]:checked').value
+            };
+            
+            document.getElementById('studentLogin').classList.add('hidden');
+            document.getElementById('learningContent').classList.remove('hidden');
+            
+            // Timer hanya untuk siswa dan hanya dimulai saat masuk ke materi
+            if (selectedRole === 'student') {
+                // Jika timer belum pernah dimulai, set waktu penuh dan mulai timer
+                if (!timerStarted) {
+                    timeLeft = 4500; // 75 minutes untuk kedua pertemuan
+                    timerStarted = true;
+                    startTimer();
+                }
+                // Tampilkan timer dengan waktu saat ini
+                document.getElementById('timer').style.display = 'block';
+                updateTimerDisplay();
+            } else {
+                // Sembunyikan timer untuk guru
+                document.getElementById('timer').style.display = 'none';
+            }
+            
+            if (selectedSession === 2) {
+                document.getElementById('startQuestions').classList.remove('hidden');
+            }
+            
+            loadContent();
+        }
+
+        function backToMajor() {
+            document.getElementById('sessionSelection').classList.add('hidden');
+            document.getElementById('majorSelection').classList.remove('hidden');
+        }
+
+        function backToSession() {
+            document.getElementById('studentLogin').classList.add('hidden');
+            document.getElementById('sessionSelection').classList.remove('hidden');
+        }
+
+        function backToLogin() {
+            if (selectedRole === 'student') {
+                // Timer tetap berjalan, hanya sembunyikan tampilan
+                document.getElementById('timer').style.display = 'none';
+                
+                document.getElementById('learningContent').classList.add('hidden');
+                document.getElementById('studentLogin').classList.remove('hidden');
+            } else {
+                // Guru kembali ke pilihan pertemuan
+                document.getElementById('learningContent').classList.add('hidden');
+                document.getElementById('sessionSelection').classList.remove('hidden');
+            }
+            
+            // Reset sections
+            document.getElementById('readingSection').classList.remove('hidden');
+            document.getElementById('questionsSection').classList.add('hidden');
+        }
+
+        function backToReading() {
+            document.getElementById('questionsSection').classList.add('hidden');
+            document.getElementById('readingSection').classList.remove('hidden');
+        }
+
+        function loadContent() {
+            const readingText = readingTexts[selectedMajor][selectedSession];
+            document.getElementById('readingText').innerHTML = readingText;
+            
+            if (selectedSession === 1 || selectedSession === 2) {
+                document.getElementById('startQuestions').classList.remove('hidden');
+            }
+            
+            // Show student results button only for teachers
+            if (selectedRole === 'teacher') {
+                document.getElementById('viewStudentResults').classList.remove('hidden');
+            }
+        }
+
+        function startTimer() {
+            // Hentikan timer yang sedang berjalan jika ada
+            clearInterval(timerInterval);
+            
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                
+                if (timeLeft <= 300) { // 5 minutes warning
+                    document.getElementById('timer').classList.add('timer-warning', 'text-red-600');
+                }
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    showTimeUpModal();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            document.getElementById('timer').textContent = 
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        function startQuestions() {
+            document.getElementById('readingSection').classList.add('hidden');
+            document.getElementById('questionsSection').classList.remove('hidden');
+            loadQuestions();
+        }
+
+        function loadQuestions() {
+            const questionsList = questions[selectedMajor][selectedSession];
+            const container = document.getElementById('questionsContainer');
+            container.innerHTML = '';
+            
+            questionsList.forEach((question, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'mb-8 p-6 border border-gray-200 rounded-lg bg-gray-50';
+                questionDiv.innerHTML = `
+                    <h4 class="font-semibold text-gray-800 mb-3">${index + 1}. ${question}</h4>
+                    <textarea 
+                        id="answer_${index}" 
+                        class="w-full h-32 p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-vertical"
+                        placeholder="Tulis jawaban Anda di sini (minimal 20 kata)..."
+                        oninput="saveAnswer(${index}, this.value)"
+                    ></textarea>
+                    <div class="text-sm mt-2 flex justify-between">
+                        <span id="wordCount_${index}" class="text-gray-500">0 kata</span>
+                        <span id="wordStatus_${index}" class="text-red-500 text-xs">Minimal 20 kata</span>
+                    </div>
+                `;
+                container.appendChild(questionDiv);
+            });
+        }
+
+        function saveAnswer(questionIndex, answer) {
+            answers[questionIndex] = answer;
+            const wordCount = answer.trim().split(/\s+/).filter(word => word.length > 0).length;
+            document.getElementById(`wordCount_${questionIndex}`).textContent = wordCount + ' kata';
+            
+            const statusElement = document.getElementById(`wordStatus_${questionIndex}`);
+            if (wordCount >= 20) {
+                statusElement.textContent = '✓ Memenuhi syarat';
+                statusElement.className = 'text-green-500 text-xs';
+            } else {
+                statusElement.textContent = `Minimal 20 kata (kurang ${20 - wordCount})`;
+                statusElement.className = 'text-red-500 text-xs';
+            }
+        }
+
+        function submitAnswers() {
+            clearInterval(timerInterval);
+            showResults();
+        }
+
+        function forceSubmit() {
+            document.getElementById('timeUpModal').classList.add('hidden');
+            showResults();
+        }
+
+        function showTimeUpModal() {
+            document.getElementById('timeUpModal').classList.remove('hidden');
+        }
+
+        function showResults() {
+            // Save student results to localStorage if it's a student
+            if (selectedRole === 'student') {
+                saveStudentResult();
+            }
+            
+            document.getElementById('learningContent').classList.add('hidden');
+            document.getElementById('resultsSection').classList.remove('hidden');
+            
+            const resultsContent = document.getElementById('resultsContent');
+            const questionsList = questions[selectedMajor][selectedSession];
+            
+            let resultsHTML = '';
+            
+            if (selectedRole === 'student') {
+                resultsHTML += `
+                    <div class="mb-6 p-4 bg-blue-50 rounded-lg">
+                        <h4 class="font-semibold text-blue-800">Informasi Siswa</h4>
+                        <p class="text-blue-700">Nama: ${studentData.name}</p>
+                        <p class="text-blue-700">Kelas: ${studentData.class}</p>
+                        <p class="text-blue-700">Jenis Kelamin: ${studentData.gender}</p>
+                    </div>
+                `;
+            } else {
+                resultsHTML += `
+                    <div class="mb-6 p-4 bg-green-50 rounded-lg">
+                        <h4 class="font-semibold text-green-800">Informasi Guru</h4>
+                        <p class="text-green-700">Nama: ${teacherData.name}</p>
+                        <p class="text-green-700">Role: Guru</p>
+                    </div>
+                `;
+            }
+            
+            resultsHTML += `
+                <div class="mb-6 p-4 bg-gray-50 rounded-lg">
+                    <h4 class="font-semibold text-gray-800">Informasi Konten</h4>
+                    <p class="text-gray-700">Jurusan: ${selectedMajor}</p>
+                    <p class="text-gray-700">Pertemuan: ${selectedSession}</p>
+                    ${selectedRole === 'student' ? `<p class="text-gray-700">Soal Dijawab: ${Object.keys(answers).length} dari ${questionsList.length}</p>` : ''}
+                </div>
+            `;
+            
+            questionsList.forEach((question, index) => {
+                const answer = answers[index] || '';
+                const wordCount = answer.trim().split(/\s+/).filter(word => word.length > 0).length;
+                
+                resultsHTML += `
+                    <div class="mb-6 p-4 border border-gray-200 rounded-lg">
+                        <h5 class="font-semibold text-gray-800 mb-2">${index + 1}. ${question}</h5>
+                        <div class="bg-gray-50 p-3 rounded border-l-4 border-blue-500">
+                            <p class="text-gray-700">${answer || '<em class="text-gray-500">Tidak dijawab</em>'}</p>
+                            <div class="text-sm text-gray-500 mt-2">${wordCount} kata</div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            resultsContent.innerHTML = resultsHTML;
+        }
+
+        function saveStudentResult() {
+            const questionsList = questions[selectedMajor][selectedSession];
+            const totalWords = Object.values(answers).reduce((total, answer) => {
+                return total + (answer ? answer.trim().split(/\s+/).filter(word => word.length > 0).length : 0);
+            }, 0);
+            
+            const studentResult = {
+                id: Date.now() + Math.random(),
+                name: studentData.name,
+                class: studentData.class,
+                gender: studentData.gender,
+                major: selectedMajor,
+                session: selectedSession,
+                answers: {...answers},
+                questionsAnswered: Object.keys(answers).length,
+                totalQuestions: questionsList.length,
+                totalWords: totalWords,
+                completedAt: new Date().toLocaleString('id-ID'),
+                timeUsed: 4500 - timeLeft
+            };
+            
+            allStudentResults.push(studentResult);
+            localStorage.setItem('studentResults', JSON.stringify(allStudentResults));
+        }
+
+        function viewStudentResults() {
+            document.getElementById('learningContent').classList.add('hidden');
+            document.getElementById('studentResultsSection').classList.remove('hidden');
+            loadStudentResults();
+        }
+
+        function backToLearning() {
+            document.getElementById('studentResultsSection').classList.add('hidden');
+            document.getElementById('studentDetailSection').classList.add('hidden');
+            document.getElementById('learningContent').classList.remove('hidden');
+        }
+
+        function backToStudentResults() {
+            document.getElementById('studentDetailSection').classList.add('hidden');
+            document.getElementById('studentResultsSection').classList.remove('hidden');
+        }
+
+        function loadStudentResults() {
+            allStudentResults = JSON.parse(localStorage.getItem('studentResults')) || [];
+            displayStudentResults(allStudentResults);
+            updateStatistics(allStudentResults);
+        }
+
+        function displayStudentResults(results) {
+            const tableBody = document.getElementById('studentResultsTable');
+            tableBody.innerHTML = '';
+            
+            if (results.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="9" class="border border-gray-300 px-4 py-8 text-center text-gray-500">
+                            Belum ada data hasil kerja siswa
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            results.forEach((result, index) => {
+                const completionPercentage = Math.round((result.questionsAnswered / result.totalQuestions) * 100);
+                const timeUsedMinutes = Math.floor(result.timeUsed / 60);
+                const timeUsedSeconds = result.timeUsed % 60;
+                
+                const row = document.createElement('tr');
+                row.className = index % 2 === 0 ? 'bg-white' : 'bg-gray-50';
+                row.innerHTML = `
+                    <td class="border border-gray-300 px-4 py-2">${index + 1}</td>
+                    <td class="border border-gray-300 px-4 py-2 font-medium">${result.name}</td>
+                    <td class="border border-gray-300 px-4 py-2">${result.class}</td>
+                    <td class="border border-gray-300 px-4 py-2">${result.gender}</td>
+                    <td class="border border-gray-300 px-4 py-2">${result.major}</td>
+                    <td class="border border-gray-300 px-4 py-2">Pertemuan ${result.session}</td>
+                    <td class="border border-gray-300 px-4 py-2">
+                        <span class="inline-block px-2 py-1 text-xs rounded ${completionPercentage === 100 ? 'bg-green-100 text-green-800' : completionPercentage >= 50 ? 'bg-yellow-100 text-yellow-800' : 'bg-red-100 text-red-800'}">
+                            ${result.questionsAnswered}/${result.totalQuestions} (${completionPercentage}%)
+                        </span>
+                    </td>
+                    <td class="border border-gray-300 px-4 py-2 text-sm">
+                        ${result.completedAt}<br>
+                        <span class="text-gray-500">${timeUsedMinutes}:${timeUsedSeconds.toString().padStart(2, '0')}</span>
+                    </td>
+                    <td class="border border-gray-300 px-4 py-2">
+                        <button onclick="viewStudentDetail('${result.id}')" class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded text-sm transition-colors duration-300">
+                            Detail
+                        </button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        function updateStatistics(results) {
+            const totalStudents = results.length;
+            const totalAnswers = results.reduce((sum, result) => sum + result.questionsAnswered, 0);
+            const totalPossibleAnswers = results.reduce((sum, result) => sum + result.totalQuestions, 0);
+            const totalWords = results.reduce((sum, result) => sum + result.totalWords, 0);
+            
+            const averageAnswers = totalStudents > 0 ? Math.round(totalAnswers / totalStudents) : 0;
+            const completionRate = totalPossibleAnswers > 0 ? Math.round((totalAnswers / totalPossibleAnswers) * 100) : 0;
+            const averageWords = totalStudents > 0 ? Math.round(totalWords / totalStudents) : 0;
+            
+            document.getElementById('totalStudents').textContent = totalStudents;
+            document.getElementById('averageAnswers').textContent = averageAnswers;
+            document.getElementById('completionRate').textContent = completionRate + '%';
+            document.getElementById('averageWords').textContent = averageWords;
+        }
+
+        function filterResults() {
+            const classFilter = document.getElementById('classFilter').value;
+            const sessionFilter = document.getElementById('sessionFilter').value;
+            const majorFilter = document.getElementById('majorFilter').value;
+            
+            let filteredResults = allStudentResults.filter(result => {
+                return (!classFilter || result.class === classFilter) &&
+                       (!sessionFilter || result.session.toString() === sessionFilter) &&
+                       (!majorFilter || result.major === majorFilter);
+            });
+            
+            displayStudentResults(filteredResults);
+            updateStatistics(filteredResults);
+        }
+
+        function viewStudentDetail(studentId) {
+            const student = allStudentResults.find(s => s.id.toString() === studentId);
+            if (!student) return;
+            
+            document.getElementById('studentResultsSection').classList.add('hidden');
+            document.getElementById('studentDetailSection').classList.remove('hidden');
+            
+            const questionsList = questions[student.major][student.session];
+            let detailHTML = `
+                <div class="mb-6 p-4 bg-blue-50 rounded-lg">
+                    <h4 class="font-semibold text-blue-800">Informasi Siswa</h4>
+                    <div class="grid md:grid-cols-2 gap-4 mt-2">
+                        <p class="text-blue-700">Nama: ${student.name}</p>
+                        <p class="text-blue-700">Kelas: ${student.class}</p>
+                        <p class="text-blue-700">Jenis Kelamin: ${student.gender}</p>
+                        <p class="text-blue-700">Jurusan: ${student.major}</p>
+                        <p class="text-blue-700">Pertemuan: ${student.session}</p>
+                        <p class="text-blue-700">Waktu Selesai: ${student.completedAt}</p>
+                    </div>
+                </div>
+                
+                <div class="mb-6 p-4 bg-gray-50 rounded-lg">
+                    <h4 class="font-semibold text-gray-800">Statistik Jawaban</h4>
+                    <div class="grid md:grid-cols-4 gap-4 mt-2">
+                        <p class="text-gray-700">Soal Dijawab: ${student.questionsAnswered}/${student.totalQuestions}</p>
+                        <p class="text-gray-700">Tingkat Penyelesaian: ${Math.round((student.questionsAnswered / student.totalQuestions) * 100)}%</p>
+                        <p class="text-gray-700">Total Kata: ${student.totalWords}</p>
+                        <p class="text-gray-700">Waktu Digunakan: ${Math.floor(student.timeUsed / 60)}:${(student.timeUsed % 60).toString().padStart(2, '0')}</p>
+                    </div>
+                </div>
+            `;
+            
+            questionsList.forEach((question, index) => {
+                const answer = student.answers[index] || '';
+                const wordCount = answer ? answer.trim().split(/\s+/).filter(word => word.length > 0).length : 0;
+                
+                detailHTML += `
+                    <div class="mb-6 p-4 border border-gray-200 rounded-lg">
+                        <h5 class="font-semibold text-gray-800 mb-2">${index + 1}. ${question}</h5>
+                        <div class="bg-gray-50 p-3 rounded border-l-4 ${answer ? 'border-blue-500' : 'border-red-500'}">
+                            <p class="text-gray-700">${answer || '<em class="text-red-500">Tidak dijawab</em>'}</p>
+                            <div class="text-sm text-gray-500 mt-2 flex justify-between">
+                                <span>${wordCount} kata</span>
+                                <span class="${wordCount >= 20 ? 'text-green-600' : 'text-red-600'}">${wordCount >= 20 ? '✓ Memenuhi syarat' : 'Kurang dari 20 kata'}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            document.getElementById('studentDetailContent').innerHTML = detailHTML;
+        }
+
+        function exportResults() {
+            if (allStudentResults.length === 0) {
+                alert('Tidak ada data untuk diekspor');
+                return;
+            }
+            
+            let csvContent = "data:text/csv;charset=utf-8,";
+            csvContent += "No,Nama,Kelas,Jenis Kelamin,Jurusan,Pertemuan,Soal Dijawab,Total Soal,Tingkat Penyelesaian,Total Kata,Waktu Selesai,Waktu Digunakan\n";
+            
+            allStudentResults.forEach((result, index) => {
+                const completionRate = Math.round((result.questionsAnswered / result.totalQuestions) * 100);
+                const timeUsed = `${Math.floor(result.timeUsed / 60)}:${(result.timeUsed % 60).toString().padStart(2, '0')}`;
+                
+                csvContent += `${index + 1},"${result.name}","${result.class}","${result.gender}","${result.major}",${result.session},${result.questionsAnswered},${result.totalQuestions},${completionRate}%,${result.totalWords},"${result.completedAt}","${timeUsed}"\n`;
+            });
+            
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", `hasil_kerja_siswa_${new Date().toISOString().split('T')[0]}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        function clearAllData() {
+            if (confirm('Apakah Anda yakin ingin menghapus semua data hasil kerja siswa? Tindakan ini tidak dapat dibatalkan.')) {
+                localStorage.removeItem('studentResults');
+                allStudentResults = [];
+                loadStudentResults();
+                alert('Semua data telah dihapus');
+            }
+        }
+
+        function restartApp() {
+            selectedRole = '';
+            selectedMajor = '';
+            selectedSession = 0;
+            answers = {};
+            studentData = {};
+            teacherData = {};
+            timeLeft = 4500;
+            timerStarted = false; // Reset status timer
+            clearInterval(timerInterval);
+            
+            document.getElementById('timer').textContent = '75:00';
+            document.getElementById('timer').classList.remove('timer-warning', 'text-red-600');
+            document.getElementById('timer').style.display = 'block';
+            
+            document.getElementById('resultsSection').classList.add('hidden');
+            document.getElementById('learningContent').classList.add('hidden');
+            document.getElementById('studentResultsSection').classList.add('hidden');
+            document.getElementById('studentDetailSection').classList.add('hidden');
+            document.getElementById('sessionSelection').classList.add('hidden');
+            document.getElementById('studentLogin').classList.add('hidden');
+            document.getElementById('majorSelection').classList.add('hidden');
+            document.getElementById('teacherLogin').classList.add('hidden');
+            document.getElementById('roleSelection').classList.remove('hidden');
+            
+            document.getElementById('readingSection').classList.remove('hidden');
+            document.getElementById('questionsSection').classList.add('hidden');
+            
+            // Reset forms
+            document.getElementById('loginForm').reset();
+            document.getElementById('teacherLoginForm').reset();
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9781f695b5079fad',t:'MTc1NjcwMDMwMi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
